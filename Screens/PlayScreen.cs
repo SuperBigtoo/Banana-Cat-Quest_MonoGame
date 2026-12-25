@@ -17,6 +17,7 @@ namespace Banana_Catto_Quest.Screens
 
         private Player player;
         private List<NPC> npcList;
+        private float enemySpeedBase = Singleton.Instance.enemyMoveSpeed;
         
         private List<Texture2D> playerTexture, npcTexture_1, npcTexture_2, npcTexture_3, enemiesTexture
             , incTexture, incPrime, healthBarTexture, BG, doorTexture, keyAndMaster6, itemsTexture_1, itemsTexture_2;
@@ -66,7 +67,9 @@ namespace Banana_Catto_Quest.Screens
             font = Content.Load<SpriteFont>("GameFont");
             // BG
             BG.Add(Content.Load<Texture2D>("ScreensUsed/BG_game_1"));
+            BG.Add(Content.Load<Texture2D>("ScreensUsed/BG_game_1(2)"));
             BG.Add(Content.Load<Texture2D>("ScreensUsed/BG_game_2"));
+            BG.Add(Content.Load<Texture2D>("ScreensUsed/BG_game_2(2)"));
             BG.Add(Content.Load<Texture2D>("ScreensUsed/BG_game_3"));
             BG.Add(Content.Load<Texture2D>("ScreensUsed/BG_game_4"));
             BG.Add(Content.Load<Texture2D>("ScreensUsed/BG_game_5(1)"));
@@ -214,7 +217,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 1,
                         EnemyHP = 100,
                         EnemyDamage = 5,
-                        MoveSpeed = 0.025f,
+                        MoveSpeed = enemySpeedBase - 10f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
@@ -261,7 +264,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 2,
                         EnemyHP = 120,
                         EnemyDamage = 5,
-                        MoveSpeed = 0.035f,
+                        MoveSpeed = enemySpeedBase - 15f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
@@ -275,7 +278,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 2,
                         EnemyHP = 100,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.040f,
+                        MoveSpeed = enemySpeedBase + 20f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
@@ -289,7 +292,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 2,
                         EnemyHP = 150,
                         EnemyDamage = 5,
-                        MoveSpeed = 0.02f,
+                        MoveSpeed = enemySpeedBase - 25f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
@@ -311,7 +314,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 3,
                         EnemyHP = 300,
                         EnemyDamage = 15,
-                        MoveSpeed = 0.035f,
+                        MoveSpeed = enemySpeedBase - 15f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
@@ -325,7 +328,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 3,
                         EnemyHP = 150,
                         EnemyDamage = 5,
-                        MoveSpeed = 0.025f,
+                        MoveSpeed = enemySpeedBase + 15f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
@@ -339,7 +342,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 3,
                         EnemyHP = 250,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.05f,
+                        MoveSpeed = enemySpeedBase + 25f,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -366,7 +369,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 4,
                         EnemyHP = 200,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.02f,
+                        MoveSpeed = enemySpeedBase + 30f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
@@ -380,7 +383,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 4,
                         EnemyHP = 300,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.04f,
+                        MoveSpeed = enemySpeedBase + 25f,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -394,7 +397,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 4,
                         EnemyHP = 300,
                         EnemyDamage = 5,
-                        MoveSpeed = 0.08f,
+                        MoveSpeed = enemySpeedBase + 65,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -433,7 +436,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 5,
                         EnemyHP = 500,
                         EnemyDamage = 5,
-                        MoveSpeed = 0.05f,
+                        MoveSpeed = enemySpeedBase,
                         baseGavity = baseGavityInc,
                         IsLeft = false,
                         IsRight = true,
@@ -447,7 +450,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 5,
                         EnemyHP = 350,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.06f,
+                        MoveSpeed = enemySpeedBase + 30f,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -461,7 +464,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 5,
                         EnemyHP = 700,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.05f,
+                        MoveSpeed = enemySpeedBase + 25f,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -488,7 +491,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 6,
                         EnemyHP = 500,
                         EnemyDamage = 15,
-                        MoveSpeed = 0.035f,
+                        MoveSpeed = enemySpeedBase + 50f,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -502,7 +505,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 6,
                         EnemyHP = 300,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.05f,
+                        MoveSpeed = enemySpeedBase + 75f,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -516,7 +519,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 6,
                         EnemyHP = 250,
                         EnemyDamage = 5,
-                        MoveSpeed = 0.085f,
+                        MoveSpeed = enemySpeedBase + 20f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
@@ -536,9 +539,9 @@ namespace Banana_Catto_Quest.Screens
                     {
                         name = "Inc the Conqueror",
                         EnemySection = 7,
-                        EnemyHP = 1000,
+                        EnemyHP = 800,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.05f,
+                        MoveSpeed = enemySpeedBase + 60f,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -550,9 +553,9 @@ namespace Banana_Catto_Quest.Screens
                     {
                         name = "Inc the Conqueror",
                         EnemySection = 7,
-                        EnemyHP = 1000,
+                        EnemyHP = 600,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.05f,
+                        MoveSpeed = enemySpeedBase,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -564,9 +567,9 @@ namespace Banana_Catto_Quest.Screens
                     {
                         name = "Inc the Conqueror",
                         EnemySection = 7,
-                        EnemyHP = 1000,
+                        EnemyHP = 700,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.05f,
+                        MoveSpeed = enemySpeedBase + 30f,
                         baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
@@ -591,10 +594,10 @@ namespace Banana_Catto_Quest.Screens
                     {
                         name = "Inc the Conqueror Prime",
                         EnemySection = 8,
-                        EnemyHP = 3000,
+                        EnemyHP = 1500,
                         EnemyDamage = 25,
-                        MoveSpeed = 0.060f,
-                        baseGavity = baseGavityInc - 30,
+                        MoveSpeed = enemySpeedBase + 50f,
+                        baseGavity = baseGavityInc,
                         IsLeft = true,
                         IsRight = false,
                         position = new Vector2(860 + (1280 * 7), baseGavityInc - 30),
@@ -616,12 +619,12 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 8,
                         EnemyHP = 350,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.05f,
+                        MoveSpeed = enemySpeedBase + 20f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
                         IsActive = true,
-                        position = new Vector2(40 + (1280 * 6), 485f),
+                        position = new Vector2(40 + (1280 * 5), 485f),
                         enemyAttack_SFX = this.enemyAttack_SFX,
                         enemyDead_SFX = this.enemyDead_SFX
                     });
@@ -631,7 +634,7 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 8,
                         EnemyHP = 200,
                         EnemyDamage = 5,
-                        MoveSpeed = 0.085f,
+                        MoveSpeed = enemySpeedBase + 45f,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
@@ -646,12 +649,12 @@ namespace Banana_Catto_Quest.Screens
                         EnemySection = 8,
                         EnemyHP = 100,
                         EnemyDamage = 10,
-                        MoveSpeed = 0.06f,
+                        MoveSpeed = enemySpeedBase,
                         baseGavity = 485f,
                         IsLeft = true,
                         IsRight = false,
                         IsActive = true,
-                        position = new Vector2(200 + (1280 * 6), 485f),
+                        position = new Vector2(200 + (1280 * 5), 485f),
                         enemyAttack_SFX = this.enemyAttack_SFX,
                         enemyDead_SFX = this.enemyDead_SFX
                     });
@@ -846,6 +849,7 @@ namespace Banana_Catto_Quest.Screens
                     Singleton.Instance.keySection6 = false;
                     Singleton.Instance.loadSection = 1;
                     Singleton.Instance.playerSectionEntered = 1;
+                    Singleton.Instance.IsPlayerDead = false;
                     Singleton.Instance.IsGameStart = false;
                     Singleton.Instance.IsGamePause = false;
                     Singleton.Instance.IsGameWin = false;
@@ -1004,7 +1008,7 @@ namespace Banana_Catto_Quest.Screens
             }
 
             // Checking Over
-            if (Singleton.Instance.PlayerHP <= 0)
+            if (Singleton.Instance.IsPlayerDead)
             {
                 Singleton.Instance.IsGameOver = true;
                 crying.Play();
@@ -1015,7 +1019,7 @@ namespace Banana_Catto_Quest.Screens
             {
                 Singleton.Instance.IsGameWin = true;
                 hapi.Play();
-                MediaPlayer.Play(BGM[0]);
+                MediaPlayer.Play(BGM[1]);
             }
         }
 
@@ -1055,28 +1059,30 @@ namespace Banana_Catto_Quest.Screens
         {
             //BG
             spriteBatch.Draw(BG[0], Vector2.Zero, Color.White);
-            spriteBatch.Draw(BG[0], new Vector2(1280, 0), Color.White);
-            spriteBatch.Draw(BG[1], new Vector2(1280 * 2, 0), Color.White);
-            spriteBatch.Draw(BG[1], new Vector2(1280 * 3, 0), Color.White);
-            spriteBatch.Draw(BG[2], new Vector2(1280 * 4, 0), Color.White);
-            spriteBatch.Draw(BG[3], new Vector2(1280 * 5, 0), Color.White);
-            spriteBatch.Draw(BG[3], new Vector2(1280 * 6, 0), Color.White);
+            spriteBatch.Draw(BG[1], new Vector2(1280, 0), Color.White);
+
+            spriteBatch.Draw(BG[2], new Vector2(1280 * 2, 0), Color.White);
+            spriteBatch.Draw(BG[3], new Vector2(1280 * 3, 0), Color.White);
+
+            spriteBatch.Draw(BG[4], new Vector2(1280 * 4, 0), Color.White);
+            spriteBatch.Draw(BG[5], new Vector2(1280 * 5, 0), Color.White);
+            spriteBatch.Draw(BG[5], new Vector2(1280 * 6, 0), Color.White);
 
             if (Singleton.Instance.loadSection >= 7)
             {
                 switch (indexBG8) 
                 {
                     case 0:
-                        spriteBatch.Draw(BG[4], new Vector2(1280 * 7, 0), Color.White);
-                        break;
-                    case 1:
-                        spriteBatch.Draw(BG[5], new Vector2(1280 * 7, 0), Color.White);
-                        break;
-                    case 2:
                         spriteBatch.Draw(BG[6], new Vector2(1280 * 7, 0), Color.White);
                         break;
-                    case 3:
+                    case 1:
                         spriteBatch.Draw(BG[7], new Vector2(1280 * 7, 0), Color.White);
+                        break;
+                    case 2:
+                        spriteBatch.Draw(BG[8], new Vector2(1280 * 7, 0), Color.White);
+                        break;
+                    case 3:
+                        spriteBatch.Draw(BG[9], new Vector2(1280 * 7, 0), Color.White);
                         break;
                 }
             }

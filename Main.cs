@@ -26,7 +26,7 @@ namespace Banana_Catto_Quest
             graphics.SynchronizeWithVerticalRetrace = false;
             Window.Position = new Point((GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width / 2) - (graphics.PreferredBackBufferWidth / 2)
                 , (GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height / 2) - (graphics.PreferredBackBufferHeight / 2));
-            graphics.ToggleFullScreen();       
+            //graphics.ToggleFullScreen();       
             graphics.ApplyChanges();
 
             camera = new Camera(GraphicsDevice.Viewport);
@@ -37,7 +37,7 @@ namespace Banana_Catto_Quest
         protected override void LoadContent()
         {
             spriteBatch = new SpriteBatch(GraphicsDevice);
-            
+
             // TODO: use this.Content to load your game content here
             ScreenManager.Instance.LoadContent(Content, camera);
         }
@@ -66,7 +66,7 @@ namespace Banana_Catto_Quest
 
             // TODO: Add your drawing code here
             ScreenManager.Instance.Draw(spriteBatch);
-            
+
             spriteBatch.End();
             base.Draw(gameTime);
         }

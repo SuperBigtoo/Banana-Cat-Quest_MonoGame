@@ -1,33 +1,34 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework;
-using System;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using System;
 using System.Collections.Generic;
 
 namespace Banana_Catto_Quest.GameObjects
 {
     internal class Player : GameObject
     {
-        private const float Gravity = 0.0015f;
-        private const float JumpForce = 0.2f;
-        private float MoveSpeed = 0.08f;
+        private const float Gravity = 980f;
+        private const float JumpForce = 650f;
+        private float MoveSpeed = 290f;
 
         private List<Texture2D> playerTexture;
 
         private float hitTimer = 0.0f;
         private float animationTimer;
         private float animationInterval = 0.2f;
-        private float speedMoving = 0.0f;
-        private float speedJumping = 0.0f;
-        private float timerAnimation;
 
-        private float timerAttacking;
+        private float timer = 0.0f;
+        private float timerMoving = 0.0f;
+        private float speedMoving = 0.0f;
+
+        private float timerAttacking = 0.0f;
         public SoundEffectInstance crying, walking, jumping;
 
         public int playerDamage;
         public int knockbackLevel = 1;
-        public float knockbackForce = 25f;
+        public float knockbackForce = 35f;
 
         private bool IsLeft;
         private bool IsRight;
@@ -38,7 +39,7 @@ namespace Banana_Catto_Quest.GameObjects
 
         public Player(List<Texture2D> playerTexture) : base(playerTexture[0])
         {
-            this.playerTexture = playerTexture;            
+            this.playerTexture = playerTexture;
             color = Color.White;
             IsAttacking = false;
             IsAttacked = false;
@@ -55,37 +56,32 @@ namespace Banana_Catto_Quest.GameObjects
         public override void Update(GameTime gameTime)
         {
 
-            timerAnimation += (float)gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
             timerAttacking += (float)gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
-           
+            timer += (float)gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
 
             // Handle animation
-            animationTimer += timerAnimation;
+            animationTimer += timer;
+
             if (IsMoving)
             {
-                if (IsJumping)
-                {
-                    if (speedJumping < 0.1f)
-                    {
-                        speedJumping += 0.0005f;
-                    }
-                }
                 if (speedMoving < 1.0f)
                 {
-                    speedMoving += 0.005f;
+                    timerMoving += (float)gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
+                    speedMoving += timerMoving * ((5f / timerMoving) * (float)Math.Pow(10, -3)); //0.005f
                 }
             }
             else
             {
-                speedMoving = 0f;
+                timerMoving = 0.0f;
+                speedMoving = 0.0f;
             }
 
             // Apply gravity to the player 
             if (position.Y < Singleton.Instance.mainFloor)
             {
-                velocity.Y += Gravity * speedJumping;
+                velocity.Y += Gravity * 1.55f * gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
             }
-            else if (position.Y >= Singleton.Instance.mainFloor)
+            else
             {
                 IsJumping = false;
                 position.Y = Singleton.Instance.mainFloor;
@@ -104,7 +100,7 @@ namespace Banana_Catto_Quest.GameObjects
                     case 4:
                         playerDamage = 20;
                         knockbackLevel = 2;
-                        knockbackForce = 35f;
+                        knockbackForce = 45f;
                         break;
 
                     case 6:
@@ -114,7 +110,7 @@ namespace Banana_Catto_Quest.GameObjects
                     case 8:
                         playerDamage = 30;
                         knockbackLevel = 3;
-                        knockbackForce = 40f;
+                        knockbackForce = 55f;
                         break;
 
                     case 10:
@@ -124,7 +120,7 @@ namespace Banana_Catto_Quest.GameObjects
                     case 12:
                         playerDamage = 40;
                         knockbackLevel = 4;
-                        knockbackForce = 45f;
+                        knockbackForce = 65f;
                         break;
 
                     case 14:
@@ -134,7 +130,7 @@ namespace Banana_Catto_Quest.GameObjects
                     case 16:
                         playerDamage = 50;
                         knockbackLevel = 5;
-                        knockbackForce = 50f;
+                        knockbackForce = 75f;
                         break;
                 }
 
@@ -148,7 +144,7 @@ namespace Banana_Catto_Quest.GameObjects
                         CryingAttack();
                     }
 
-                    if (timerAttacking >= 0.5f) // Attack Duration
+                    if (timerAttacking >= 0.75f) // Attack Duration Delay
                     {
                         IsAttacking = false;
                         IsAttacked = false;
@@ -164,20 +160,18 @@ namespace Banana_Catto_Quest.GameObjects
                     if (hitTimer >= 0.0f)
                     {
                         Animate(playerTexture[5], playerTexture[6]);
-                        MoveSpeed = 0.04f;
+                        MoveSpeed = 220f;
                     }
 
                     // Check if hit duration has been reached
                     if (hitTimer >= 0.5f)
                     {
                         hitTimer = 0.0f;
-                        MoveSpeed = 0.08f;
+                        MoveSpeed = 290f;
                         Singleton.Instance.IsPlayerHit = false;
                         Animate(playerTexture[0], playerTexture[1]);
                     }
                 }
-
-
 
                 // Move the player based on input
                 if (Singleton.Instance.keyboardCurrent.IsKeyDown(Keys.Space)
@@ -196,6 +190,7 @@ namespace Banana_Catto_Quest.GameObjects
                     velocity.X = -MoveSpeed;
                     if (!IsJumping && !IsAttacking)
                     {
+                        walking.Play();
                         Animate(playerTexture[2], playerTexture[3]);
                     }
                 }
@@ -205,9 +200,10 @@ namespace Banana_Catto_Quest.GameObjects
                     IsMoving = true;
                     IsLeft = false;
                     IsRight = true;
-                    velocity.X = MoveSpeed; 
+                    velocity.X = MoveSpeed;
                     if (!IsJumping && !IsAttacking)
                     {
+                        walking.Play();
                         Animate(playerTexture[2], playerTexture[3]);
                     }
                 }
@@ -241,8 +237,8 @@ namespace Banana_Catto_Quest.GameObjects
             {
                 if (position.X >= 0 && position.X <= 1280)
                 {
-                    position += velocity * speedMoving;
-                    position += velocity * speedJumping;                 
+                    position.X += velocity.X * speedMoving * gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
+                    position.Y += velocity.Y * gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
                 }
                 if (position.X < 0)
                 {
@@ -257,8 +253,7 @@ namespace Banana_Catto_Quest.GameObjects
             {
                 if (position.X >= 0 && position.X <= (1280 * 8))
                 {
-                    position += velocity * speedMoving;
-                    position += velocity * speedJumping;
+                    position += velocity * speedMoving * gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
 
                     if (position.X >= 1110 + (1280 * 4) && Singleton.Instance.IsDoorLock)
                     {
@@ -341,16 +336,17 @@ namespace Banana_Catto_Quest.GameObjects
                     }
                 }
             }
-            
+
             crying.Play();
-            
+
             IsAttacked = true;
         }
 
         public override void Draw(SpriteBatch spriteBatch)
         {
             // Draw the player on the screen at its current position
-            if (IsLeft) {
+            if (IsLeft)
+            {
                 spriteBatch.Draw(texture, position, null, color, 0f, Vector2.Zero, 0.5f, SpriteEffects.None, 0f);
             }
             else if (IsRight)

@@ -482,6 +482,18 @@
 /processorParam:TextureFormat=Color
 /build:Objects/Player/Banana_Walking_2.png
 
+#begin ScreensUsed/BG_game_1(2).png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:ScreensUsed/BG_game_1(2).png
+
 #begin ScreensUsed/BG_game_1.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -493,6 +505,18 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:ScreensUsed/BG_game_1.png
+
+#begin ScreensUsed/BG_game_2(2).png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:ScreensUsed/BG_game_2(2).png
 
 #begin ScreensUsed/BG_game_2.png
 /importer:TextureImporter
@@ -722,18 +746,6 @@
 /processorParam:TextureFormat=Color
 /build:ScreensUsed/Fade_Black.png
 
-#begin ScreensUsed/IEB_Logo.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:ScreensUsed/IEB_Logo.png
-
 #begin ScreensUsed/I'm a bad boi.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -757,18 +769,6 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:ScreensUsed/pause_game.png
-
-#begin ScreensUsed/SplashBG.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/build:ScreensUsed/SplashBG.png
 
 #begin ScreensUsed/start_game.png
 /importer:TextureImporter

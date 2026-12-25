@@ -11,7 +11,7 @@ namespace Banana_Catto_Quest.GameObjects
         private List<Texture2D> doorTexture;
         private float animationTimer;
         private float timerAnimation;
-        private float animationInterval = 1.75f;
+        private float animationInterval = 1.5f;
 
         public Door(List<Texture2D> doorTexture) : base(doorTexture[0])
         {

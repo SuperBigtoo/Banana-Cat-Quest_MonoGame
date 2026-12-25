@@ -13,10 +13,11 @@ namespace Banana_Catto_Quest
         public Vector2 PlayerPosition;
         public Rectangle PlayerRectangle;
         public int PlayerHP = 100;
-        public bool IsPlayerHit;
-        public bool IsPlayerDead;
+        public bool IsPlayerHit = false;
+        public bool IsPlayerDead = false;
         public int bananaCount = 0;
 
+        public float enemyMoveSpeed = 275f;
         public List<Enemy> enemiesList = new List<Enemy>();
         public List<BananaItem> bananaItemList = new List<BananaItem>();
         public List<HeartItem> heartItemList = new List<HeartItem>();

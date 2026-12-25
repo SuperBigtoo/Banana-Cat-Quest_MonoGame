@@ -8,7 +8,7 @@ namespace Banana_Catto_Quest.GameObjects
 {
     internal class Enemy : GameObject
     {
-        private const float Gravity = 0.0015f;
+        private const float Gravity = 980f;
         public float MoveSpeed;
 
         private List<Texture2D> enemyTexture;
@@ -22,9 +22,10 @@ namespace Banana_Catto_Quest.GameObjects
 
         private float animationTimer;
         private float animationInterval = 0.2f;
+
+        private float timer = 0.0f;
+        private float timerMoving = 0.0f;
         private float speedMoving = 0.0f;
-        private float speedFalling = 0.0f;
-        private float timerAnimation;
 
         private float timerAttacking;
         public SoundEffectInstance enemyAttack_SFX, enemyDead_SFX, itemdrop;
@@ -62,37 +63,33 @@ namespace Banana_Catto_Quest.GameObjects
         public override void Update(GameTime gameTime)
         {
 
-            timerAnimation += (float)gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
+            timer += (float)gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
             timerAttacking += (float)gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
 
             // Enemey fadding
             color = new Color(fading, fading, fading, fading);
 
             // Handle animation
-            animationTimer += timerAnimation;
+            animationTimer += timer;
+
             if (IsMoving)
             {
-                if (IsFalling)
-                {
-                    if (speedFalling < 0.1f)
-                    {
-                        speedFalling += 0.0005f;
-                    }
-                }
                 if (speedMoving < 1.0f)
                 {
-                    speedMoving += 0.005f;
+                    timerMoving += (float)gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
+                    speedMoving += timerMoving * ((5f / timerMoving) * (float)Math.Pow(10, -4)); //0.0005f
                 }
             }
             else
             {
-                speedMoving = 0;
+                timerMoving = 0.0f;
+                speedMoving = 0.0f;
             }
 
             // Apply gravity to the enemy 
             if (position.Y < baseGavity)
             {
-                velocity.Y += Gravity * speedFalling;
+                velocity.Y += Gravity * 1.55f * gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
             }
             else if (position.Y >= baseGavity)
             {
@@ -140,7 +137,7 @@ namespace Banana_Catto_Quest.GameObjects
                         IsCollision = true;
                         if (IsCollision && !IsAttacking)
                         {
-                            // Crying
+                            // Attack
                             IsAttacking = true;
                             timerAttacking = 0f;
                         }
@@ -181,8 +178,7 @@ namespace Banana_Catto_Quest.GameObjects
                     }
 
                     // Update the enemy's position
-                    position += velocity * speedMoving;
-                    position += velocity * speedFalling;
+                    position += velocity * speedMoving * gameTime.ElapsedGameTime.Ticks / TimeSpan.TicksPerSecond;
                 }
                 else if (name.Equals("Inc the Conqueror Prime"))
                 {
@@ -191,9 +187,9 @@ namespace Banana_Catto_Quest.GameObjects
                     {
                         name = "Inc the Conqueror",
                         EnemySection = 8,
-                        EnemyHP = 2000,
+                        EnemyHP = 1000,
                         EnemyDamage = 20,
-                        MoveSpeed = 0.075f,
+                        MoveSpeed = this.MoveSpeed + 75f,
                         baseGavity = this.baseGavity + 30,
                         IsLeft = true,
                         IsRight = false,
@@ -293,6 +289,11 @@ namespace Banana_Catto_Quest.GameObjects
             {
                 Singleton.Instance.IsPlayerHit = true;
                 Singleton.Instance.PlayerHP -= EnemyDamage;
+
+                if (Singleton.Instance.PlayerHP <= 0)
+                {
+                    Singleton.Instance.IsPlayerDead = true;
+                }
                 //System.Diagnostics.Debug.WriteLine("Enemy Attack!" + Singleton.Instance.PlayerHP);
             }
             IsAttacked = true;

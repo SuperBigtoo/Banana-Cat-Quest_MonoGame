@@ -1,0 +1,167 @@
+PAGES=6
+
+=== PAGE 1 ===
+10-Pages Game Design Document 
+Final Assignment 
+ 
+Computer Game Programming: Final Assignment                                      63050168 - Phakorn Pasawast 
+1 
+ 
+Game Info 
+Game Title :   
+Banana Catto Quest 
+Type of Game :  
+Casual 
+Rating :   
+ 
+Everyone 
+Target Audience :  Kid and Teen, 8-18 
+Game Mode:  
+Single Player 
+Game System: 
+PC 
+ 
+Game Outline 
+เกมจะอยู่ในรูปแบบ 2D Side Scrolling ซึ่งในหน้าเริ่มแรกตัวเกมจะให้คนเล่นได้ลองบังคับตัว 
+Banana Catto ที่เปŨน Character ของผู้เล่น ตามแผน Key Binding ด้านข้าง โดยทางด้านขวา
+จะแสดงลักษณะของ Item เปŨนกล้วยที่เมื่อเก็บสะสมก็จะเพิ่มพลังโจมตีให้ Character ของผู้เล่น 
+และก็ศัตรูเบื้องต้นของเกมที่จะมีลักษณะคล้ายกับตัวเอกของเราคือ Banana Bot 
+ 
+เมื่อผู้เล่นพร้อมที่จะเริ่มเล่นแล้ว ก็สามารถที่จะกดคลิกซ้ายเพื่อเกมได้เลย ซึ่งตัวศัตรูจะเริ่ม
+เดินเข้าหา Character ของผู้เล่นทันทีเพื่อเข้าโจมตี
+
+
+=== PAGE 2 ===
+10-Pages Game Design Document 
+Final Assignment 
+ 
+Computer Game Programming: Final Assignment                                      63050168 - Phakorn Pasawast 
+2 
+ 
+Game Story 
+ 
+ผู้เล่นนั้นจะได้รับบทเปŨน Banana Catto ชาวดาว Fruity Catto Planet ที่ได้รับ
+มอบหมายจากเหล่าเพื่อนบ้าน Fruity Catto ให้ไปปราบเหล่าศัตรูผู้บุกลุกดาวเคราะห์ ที่ไม่ใช่ใคร
+อื่นอย่างผู้พิชิตดาวเคราะห์ Inc the Conqueror ที่ได้นำทัพตัวแปรของเขาเข้าบุกลุก และได้จับ
+เหล่าชาวดาว Fruity Catto สายพันธ์ Banana มาทดลองดัดแปลงให้กลายเปŨนกองทัพสมุนรับใช้
+อย่าง Banana Bot อีกด้วย 
+ 
+เพื่อที่จะทำภารกิจให้ได้ลุล่วง Banana Catto จะต้องฝ่าด้านเหล่าศัตรูเข้าไปยังฐาน
+ทดลองของจอมพิชิต Inc และทำลายพวกมันให้สิ้นซากลงให้ได้ และขับไล่จอมพิชิต Inc ให้ออกไป
+จากดาวเคราะห์ โดยมีตัวการหลักที่ Banana Catto จะต้องเข้าไปจัดการให้ได้นั้นคือ Inc the 
+Conqueror Prime ที่เปŨนตัวการหลักของการรุกรานดาวเคราะห์ Fruity Catto Planet 
+Gameplay 
+ 
+ผู้เล่นจะฝ่าด้าน Section ทั้งหมดเพื่อเข้าไปจัดการ Boss ของเกม โดยในแต่ละด้าน 
+Section นั้นก็จะมีเหล่าศัตรูค่อยประจำการอยู่ก่อนแล้ว และก็จะมี Item ที่จะ Drop อยู่ตามแต่
+ละ Section เพื่อเปŨนตัวช่วยผู้เล่นให้ผ่านด้านไปได้ 
+ 
+ซึ่งผู้เล่นจะถูกท้าทายขึ้นเรื่อย ๆ เมื่อผ่านด้านตามและ Section มาได้ ด้วยทั้งจำนวนของ
+ศัตรู และความทดที่จะมีเพิ่มมากขึ้นตามเช่นกัน
+
+
+=== PAGE 3 ===
+10-Pages Game Design Document 
+Final Assignment 
+ 
+Computer Game Programming: Final Assignment                                      63050168 - Phakorn Pasawast 
+3 
+ 
+Character 
+ 
+ในการทำเนินเรื่องนั้น ผู้เล่นจะควบคุม Banana Catto 
+กำจัดศัตรู และผ่านด้านตลอดทั้งเกม โดยการควบคุมอย่าง Basic 
+movement จะถูกกำหนดให้ควบคุมผ่านปุ่มลูกศร 
+← , ↑, →, และโจมตีศัตรูด้วยการกดปุ่ม spacebar ตัว 
+Character นั้นก็จะทำการร้องให้ออกมาใส่ศัตรูเปŨนท่าโจมตี
+ประจำตัวของเจ้า Banana Catto  
+ 
+Game World and Experience 
+ในความรู้สึกแรกของเกม เมื่อผู้เล่นได้เข้ามานั้นตัวเกมจะ
+ให้ความรู้สึกถึงความสบายๆ สดใสในแบบของการผจญภัย
+(ประจำวัน)ครั้งใหม่ ที่ดูจะไม่ได้จริงจังอะไร
+มาก ด้วย Look ของ Characters ที่เปŨนตัว
+ผลไม้ชนิดต่างๆ ที่มีหน้าแมวแปะอยู่ และ 
+Background กับ BGM ที่จะ Support 
+mood ในส่วนๆนี้ จะเปŨนส่วนที่จะเพิ่ม 
+mood ให้ตัวเกมนั้นดูเรียบง่ายไม่ซีเรียส 
+ 
+ซึ่งเมื่อผู้เล่น เล่น และผ่านด้านแต่ละ  
+Section ของตัวเกมไปได้จนถึง Boss Room 
+ตัวโทนของ BGM ก็จะสวิชไปให้ดูจริงตังขึ้นมา
+หน่อย เมื่อผู้เล่นนั้นได้ทำการสู้กับ Boss
+
+
+=== PAGE 4 ===
+10-Pages Game Design Document 
+Final Assignment 
+ 
+Computer Game Programming: Final Assignment                                      63050168 - Phakorn Pasawast 
+4 
+ 
+Game Mechanics 
+ 
+ตรงในส่วนนี้ แน่นอนว่าตัว Main mechanic ของเกมนั้น ก็คือการ Moving Character 
+ไปในทางด้าน ซ้าย หรือด้าน ขวา ในลักษณะของ 2D Side Scrolling เพื่อที่จะหลบการโจมตีของ
+ศัตรู และโจมตีตัวศัตรูเอง และยังสามารถกระโดดได้ด้วย ซึ่งก็จะมี Items ที่ผู้เล่นนั้นสามารถเก็บ
+ได้ตามที่ได้กล่าวไว้ก่อนหน้านี้คือ Banana Item และ Heart Item  
+โดย Banana Item นั้นจะเกี่ยวกับการอัพเกรด Power Attack ของตัวผู้ เมื่อผู้เล่นนั้นได้
+เก็บสะสมไปเลื่อยๆ ตามจำนวนหาร 2 ก็คือ ทุกๆครั้งที่เก็บ Banana item ได้ครบ 2 ชั้น Player 
+Damage ก็จะเพิ่มขึ้นมา 5 Damage นั้นเอง และก็ในบางจำนวนที่ผู้เล่นเก็บครบ Knockback 
+Lv. ของ Player Attack ก็จะเพิ่มขึ้นด้วย ซึ่ง Knockback Lv. นั้นจะทำให้ศัตรูที่ถูกโจมตีกระเด็น
+ถอยกลับออกไปได้ตามแต่ละ Lv.  
+Heart Item นั้นจะเปŨน Item ที่จะเพิ่ม HP ของผู้เล่นได้ เมื่อผู้เล่นเข้าไปเก็บมัน โดยการ
+เพิ่ม HP จะเปŨนในรูปแบบของการ Top-Up HP 10 Point ตามจำนวนที่ผู้เล่นเก็บได้เลย เช่น เมื่อ
+ผู้เล่นเก็บ Heart Item ไป 2 จำนวน เลือดจากเดิม 100 HP ก็จะเพิ่มเปŨน 120 HP เลย โดยไม่มี 
+Cap. Max ของ HP
+
+
+=== PAGE 5 ===
+10-Pages Game Design Document 
+Final Assignment 
+ 
+Computer Game Programming: Final Assignment                                      63050168 - Phakorn Pasawast 
+5 
+ 
+ 
+และก็อีก 1 Mechanic พิเศษ (เพราะมีแค่อันเดียวทั้งเกม) คือ Puzzle Door ที่ผู้
+เล่นนั้นตะต้องนำ Key (Choco Milk) ของประตูมาอยู่ใกล้ๆ ในจุดที่กำหนด แล้ว ประตูถึงจะเปŗด
+ออกให้ผู้เล่นนั้นผ่านด้านไปต่อได้ 
+
+
+=== PAGE 6 ===
+10-Pages Game Design Document 
+Final Assignment 
+ 
+Computer Game Programming: Final Assignment                                      63050168 - Phakorn Pasawast 
+6 
+ 
+Enemies 
+ 
+ตัวของศัตรูภายในเกมนั้นก็จะอยู่นั้นหมด 3 ตัว โดยแบ่งเปŨน Normal Enemies 2 ตัว คือ 
+Banana Bot กับ Inc the Conqueror และก็ประเภท Boss อีก 1 ตัวคือ Inc the Conqueror : 
+Prime 
+ 
+Banana Bot นั้นจะมีลักษณะ
+คล้ายกับ Character ของผู้เล่น ซึ่งมันจะ
+เปŨนชาวดาว Fruity Catto ที่โดนจัดไป
+ดัดแปลงจนกลายเปŨน Banana Bot 
+นั้นเอง โดยส่วนใหญ่นั้นจะไม่ได้เก่งกาจ
+อะไรมาก 
+ 
+Inc the Conqueror เหล่าตัว
+แปรของจอมผู้พิชิตเปŨน Normal 
+Enemies ที่เก่งในระดับหนึ่งเลย โดย
+ความเร็ว และพลังโจมตีที่แรงกว่า 
+Banana Bot ทำให้ผู้เล่นต้องระวังเปŨน
+พิเศษเมื่อเจอไม่งั้นแตก 
+Inc the Conqueror: Prime 
+เปŨน Boss ตัวเดียวในเกมที่เปŨนตัวอัพเกรด
+จาก Inc the Conqueror โดยทั่วไป ซึ่งตัว 
+Boss จะตัวหนาเปŨนพิเศษ และจะมี 2 
+Phase โดย Phase แรก Boss จะมีการ
+เคลื่อนไหวในความเร็วปกติ แต่พอถูกโจมตี
+ในระดับหนึ่ง Boss จะมีความเร็ว และพลัง
+โจมตีที่มากขึ้น 
+ 
+ 
